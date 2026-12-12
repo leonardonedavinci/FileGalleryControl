@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ControlType>
+	<FullName>Controls.FileGallery.GalleryFrame, Controls.FileGallery</FullName>
+	<Category>Listing</Category>
+	<Group>Input</Group>
+	<Name>FileGallery</Name>
+	<DisplayName>File Gallery</DisplayName>
+	<GetValueMethod>Controls.FileGallery.getValue</GetValueMethod>
+	<SetValueMethod>Controls.FileGallery.setValue</SetValueMethod>
+	<GetPropertyMethod>Controls.FileGallery.getProperty</GetPropertyMethod>
+	<SetPropertyMethod>Controls.FileGallery.setProperty</SetPropertyMethod>
+	<ExecuteMethod>Controls.FileGallery.executeMethods</ExecuteMethod>
+	<GetItemsMethod>Controls.FileGallery.getItems</GetItemsMethod>
+	<SetItemsMethod>Controls.FileGallery.setItems</SetItemsMethod>
+	<SettingItemsMethod>Controls.FileGallery.settingItems</SettingItemsMethod>
+	<SetRulesMethod>Controls.FileGallery.setRulesMethodForOnSet</SetRulesMethod>
+	<ValidationMethod>Controls.FileGallery.validate</ValidationMethod>
+	<Methods>
+		<Method>
+			<Name>DownloadFile</Name>
+			<DisplayName>Download file</DisplayName>
+			<Description>Download file by file attachment control clicking</Description>
+			<Parameters>
+				<Parameter DataType="Text">
+					<Name>fileAttachmentControlWatermark</Name>
+					<DisplayName>FileAttachmentControlWatermark</DisplayName>
+					<Description>File attachment control watermark. Gallery control initiates click on attachment control</Description>
+					<IsRequired>true</IsRequired>
+				</Parameter>
+			</Parameters>
+		</Method>
+		<!--<Method>
+			<Name>DownloadHyperlink</Name>
+			<DisplayName>Download file by hyperlink</DisplayName>
+			<Description>Download file by hyperlink</Description>
+			<Parameters />
+		</Method>-->
+	</Methods>
+	<Events>
+		<Event>OnClick</Event>
+		<Event>OnDelete</Event>
+	</Events>
+	<DefaultEventName>OnClick</DefaultEventName>
+	<DataTypes>
+		<DataType>Number</DataType>
+		<DataType>Text</DataType>
+	</DataTypes>
+	<Properties>
+		<Prop ID="ControlName" mappable="false" ValidationPattern="\S" ValidationMessage="InvalidName" DesignerValidate="SourceCode.Forms.Designers.validateControlName" friendlyname="Name" type="string" category="Detail" inputlength="255" />
+		<Prop ID="Width" setFunction="Controls.FileGallery.setWidth" ValidationPattern="^(1|3276[0-7]|327[0-5][0-9]|[1-9][0-9]{0,3})[ ]?px$|^(100%|[1-9]?[0-9](\.[0-9]{1,2})?%)$" ValidationMessage="InvalidWidth" friendlyname="Width" type="string" category="General" refreshdisplay="true" inputlength="10">
+			<InitialValue>100%</InitialValue>
+		</Prop>
+		<Prop ID="IsVisible" friendlyname="Visible" type="bool" serverControlType="property" category="General" refreshdisplay="true" setFunction="SetControlIsVisible" />
+		<Prop ID="IsReadOnly" friendlyname="Read-Only" type="bool" serverControlType="property" category="General" />
+		<Prop ID="RowLimit" friendlyname="Row Limit" ValidationPattern="^([1-9]|10)$" ValidationMessage="Row Limit must be between 1-10" category="Settings" type="string" inputlength="2">
+			<InitialValue>5</InitialValue>
+		</Prop>
+		<Prop ID="DataType" friendlyname="Data Type" type="drop" category="Settings" refreshdisplay="true" getDropItemsFunction="getDataTypesForControl" inputlength="255" mappable="false">
+			<InitialValue>Text</InitialValue>
+		</Prop>
+		<!--<Prop ID="SourceType" friendlyname="Source Type" type="drop" category="Settings"  SelectionValue="file|hyperlink" SelectionText="File|Hyperlink">
+			<InitialValue>file</InitialValue>
+		</Prop>-->
+
+		<Prop ID="FileNameProperty" friendlyname="File name smart object property" type="string" category="Data Source" refreshdisplay="false" inputlength="255" mappable="false" />
+		<Prop ID="HyperlinkProperty" friendlyname="Hyperlink property" type="string" serverControlType="property" category="Data Source" mappable="false" />
+		<Prop ID="DataSourceType" mappable="false" friendlyname="Type" type="complex" serverControlType="property" category="Data Source" InitializeServerControl="initializeAssociationPropertyConfig" ClearServerControl="clearComplexPropertyConfig" ServerControl="SourceCode.Forms.Controls.Web.PropertyConfiguration.AssociationPropertyConfig, SourceCode.Forms.Controls.Web" />
+		<!--<Prop ID="FixedListItems" friendlyname="Items" type="string" serverControlType="property" category="Data Source" ReadOnly="true" />-->
+		<Prop ID="AssociationSO" friendlyname="SmartObject" type="string" serverControlType="smartobject" category="Data Source" ReadOnly="true" />
+		<Prop ID="AssociationMethod" friendlyname="Method" type="string" serverControlType="listmethod" category="Data Source" ReadOnly="true" />
+		<Prop ID="ValueProperty" friendlyname="Value" type="string" serverControlType="property" category="Data Source" ReadOnly="true" />
+		<Prop ID="DisplayTemplate" friendlyname="Display" type="string" serverControlType="property" category="Data Source" ReadOnly="true" />
+	</Properties>
+</ControlType>

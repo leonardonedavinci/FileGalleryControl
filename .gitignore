@@ -1,0 +1,16 @@
+.git/
+.vs/
+Controls.FileGallery/bin/
+Controls.FileGallery/obj/
+/controlutil_.log
+/controlutil_Controls_FileGallery.log
+/json1-example.json
+/json2-example.json
+/XMLFile1.xml
+/Controls.FileGallery/jsconfig1.json
+
+# Local SDK assemblies and build output
+**/RequiredDlls/
+**/bin/
+**/obj/
+*.user

@@ -1,0 +1,164 @@
+.just_around {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.Controls-FileGallery-GalleryFrame{
+
+    overflow:auto;
+    overflow-y:hidden;
+}
+
+.Controls-FileGallery-GalleryFrame.hidden {
+    display: none;
+}
+
+.FileGallery-MainSection {
+    width: 100%;
+    min-height: 200px;
+    /*max-height: 400px;*/
+}
+
+.FileGallery-FileSection {
+    /*height: 200px;*/
+    padding: 15px;
+    box-sizing: border-box;
+    display: inline-flex;
+    /*    float: left;
+    display: block;*/
+}
+
+.FileGallery-FileContainer {
+    width: 150px;
+    height: 150px;
+    cursor: pointer;
+    position: relative;
+    flex-direction: column;
+    /*overflow: hidden;*/
+}
+
+.FileGallery-FileImage {
+    width: 70px;
+    height: 70px;
+}
+
+.FileGallery-FileDelete {
+    position: absolute;
+    top: 0px;
+    right: 20px;
+    font-weight: bold;
+    opacity: 0;
+    transition: 0.3s linear;
+}
+
+
+.FileGallery-FileContainer > .FileGallery-FileName,
+.FileGallery-FileContainer > .FileGallery-FileDelete {
+    font-size: 14pt;
+    text-align: center;
+    font-family: "Arial", sans-serif;
+}
+
+.FileGallery-FileContainer > .FileGallery-FileName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    height: 45px;
+}
+
+.FileGallery-FileContainer > .FileGallery-FileDelete {
+    color: #aaaaaa;
+}
+
+.FileGallery-FileContainer:hover > .FileGallery-FileDelete {
+    opacity: 1;
+}
+
+.FileGallery-FileDelete:hover {
+    color: #000000;
+}
+
+.FileGallery-FileSettings {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.FileGallery-FileType-compressed {
+    background-image: url(<%= WebResource("Controls.FileGallery.FileImages.compressed-64.png")%>);
+}
+
+.FileGallery-FileType-excel {
+    background-image: url(<%= WebResource("Controls.FileGallery.FileImages.excel-64.png")%>);
+}
+
+.FileGallery-FileType-notepad {
+    background-image: url(<%= WebResource("Controls.FileGallery.FileImages.notepad-64.png")%>);
+}
+
+.FileGallery-FileType-pdf {
+    background-image: url(<%= WebResource("Controls.FileGallery.FileImages.pdf-64.png")%>);
+}
+
+.FileGallery-FileType-picture {
+    background-image: url(<%= WebResource("Controls.FileGallery.FileImages.picture-64.png")%>);
+}
+
+.FileGallery-FileType-slide {
+    background-image: url(<%= WebResource("Controls.FileGallery.FileImages.slide-64.png")%>);
+}
+
+.FileGallery-FileType-sound {
+    background-image: url(<%= WebResource("Controls.FileGallery.FileImages.sound-64.png")%>);
+}
+
+.FileGallery-FileType-unknown {
+    background-image: url(<%= WebResource("Controls.FileGallery.FileImages.unknown-64.png")%>);
+}
+
+.FileGallery-FileType-video {
+    background-image: url(<%= WebResource("Controls.FileGallery.FileImages.video-64.png")%>);
+}
+
+.FileGallery-FileType-word {
+    background-image: url(<%= WebResource("Controls.FileGallery.FileImages.word-64.png")%>);
+}
+
+
+
+
+.tree li.filegallery-control > a,
+.tree li.filegallery-control > span,
+.tree li.filegallery-control.children > a,
+.tree li.filegallery-control.children.open > a,
+.tree li.filegallery-control.children.closed > a,
+.tree li.filegallery-control.children > span,
+/* Rules Designer: Action configuration target mappings screens where the control has been dropped (2) */
+/*.token-input .entity.icon.filegallery-control .entity-text,*/
+.token-input .entity.icon.filegallery-control,
+/* Rules Designer: Navigate to Form action in the URL preview (3) */
+#FormNavigatePreviewPanel .token.filegallery-control,
+/* View/Form Designer: Droppable control's list on the right and the change control popup list(4) */
+.toolboxitem.filegallery-control,
+/* Runtime: List View filter mappings popup target dropped control (5) */
+.theme-entry .drop-item.filegallery-control,
+/* Runtime: List View filter mappings popup context tree (6) */
+.theme-entry .tree li.filegallery-control > a,
+.theme-entry .tree li.filegallery-control.children.open > a,
+.theme-entry .tree li.filegallery-control.children.closed > a,
+.theme-entry .tree li.filegallery-control > span,
+/* Rule Designer: Action hot spot context menu (7) */
+.menu a.menu-item.control-iconcontrol span.menu-item-icon,
+/* Rule Designer: Action configuration target mappings tree (8) */
+.input-control.icon-control.filegallery-control .input-control-icon,
+/* Rule Designer: Transfer data action configuration target mappings screen dropped item (9) */
+.drop-item.filegallery-control,
+/* View Designer: While dragging and dropping control on to the canvas (10) */
+.menu a.menu-item.filegallery-control span.menu-item-icon,
+.icon.icon-size32.filegallery-control,
+a.ui-draggable-dragging.filegallery-control {
+    background-image: url(<%= WebResource("Controls.FileGallery.FileImages.icon.png")%>);
+}
